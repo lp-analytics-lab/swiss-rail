@@ -431,5 +431,58 @@ class IngestionFixtures(unittest.TestCase):
         )
 
 
+def pb(number, value):
+    """Encode one protobuf field: integers as varints, text and nested messages length-delimited."""
+    def varint(n):
+        out = bytearray()
+        while True:
+            n, byte = n >> 7, n & 0x7F
+            out.append(byte | (0x80 if n else 0))
+            if not n:
+                return bytes(out)
+    if isinstance(value, int):
+        return varint(number << 3) + varint(value)
+    value = value.encode() if isinstance(value, str) else value
+    return varint(number << 3 | 2) + varint(len(value)) + value
+
+
+class BinaryAlertTests(unittest.TestCase):
+    TRIP = pb(1, "trip-1") + pb(2, "08:00:00") + pb(3, "20261201") + pb(7, "ch:1:sjyid:1")
+    ALERT = (pb(1, pb(1, 1796000000) + pb(2, 1796003600)) + pb(5, pb(1, "11") + pb(4, TRIP) + pb(6, 0))
+             + pb(6, 10) + pb(7, 8) + pb(8, b"") + pb(10, pb(1, pb(1, "Gleisbau") + pb(2, "de"))))
+    FEED = pb(1, pb(1, "2.0") + pb(2, 0) + pb(3, 1796000000)) + pb(2, pb(1, "a1") + pb(5, ALERT))
+
+    def test_matches_provider_json_shape(self):
+        entity = {"id": "a1", "alert": {
+            "activePeriod": [{"start": "1796000000", "end": "1796003600"}],
+            "informedEntity": [{"agencyId": "11", "directionId": 0, "trip": {
+                "tripId": "trip-1", "startTime": "08:00:00", "startDate": "20261201",
+                "originalTripId": "ch:1:sjyid:1"}}],
+            "cause": "CONSTRUCTION", "effect": "UNKNOWN_EFFECT", "url": {},
+            "headerText": {"translation": [{"text": "Gleisbau", "language": "de"}]}}}
+        self.assertEqual(alerts.to_json_feed(self.FEED), {"header": {
+            "gtfsRealtimeVersion": "2.0", "incrementality": "FULL_DATASET", "timestamp": "1796000000"},
+            "entity": [entity]})
+
+    def test_unknown_or_truncated_content_is_rejected(self):
+        for payload in (self.FEED + pb(9, "new"), self.FEED + pb(2, pb(1, "a2") + pb(5, pb(99, 1))),
+                        self.FEED + pb(2, pb(1, "a2") + pb(5, pb(6, 99))), self.FEED[:-3], b""):
+            with self.assertRaises(ValueError):
+                alerts.to_json_feed(payload)
+
+    def test_binary_collection_keeps_original_bytes_and_loads(self):
+        with tempfile.TemporaryDirectory() as directory:
+            with patch.dict(os.environ, {"SBB_DATA_PATH": directory, "GTFSSA_API_TOKEN": "fixture"}), \
+                    patch.object(collector, "urlopen", return_value=Response(self.FEED)), redirect_stdout(io.StringIO()):
+                path, stamp, feed_time, count = collector.collect(binary=True)
+            self.assertEqual((gzip.decompress(path.read_bytes()), feed_time, count), (self.FEED, "1796000000", 1))
+            self.assertIsNotNone(alerts.PATTERN.fullmatch(path.name))
+            with duckdb.connect() as db, redirect_stdout(io.StringIO()):
+                db.execute(alerts.DDL)
+                self.assertTrue(alerts.load_snapshot(db, path, stamp))
+                self.assertEqual(db.execute("select original_trip_id from raw_sa_informed_entities").fetchone(),
+                                 ("ch:1:sjyid:1",))
+
+
 if __name__ == "__main__":
     unittest.main()

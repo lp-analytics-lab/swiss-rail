@@ -1,4 +1,4 @@
-"""Incrementally load GTFS-SA JSON snapshots into DuckDB.
+"""Incrementally load GTFS-SA snapshots (JSON or official binary) into DuckDB.
 
 Preserve source alert content, deduplicate versions and retain selector scope.
 Railway classification is performed downstream using the existing dbt seed.
@@ -15,8 +15,10 @@ from pathlib import Path
 
 import duckdb
 
+from gtfs_sa_binary import to_json_feed
+
 ROOT = Path(__file__).resolve().parents[1]
-PATTERN = re.compile(r'service_alerts_(\d{8}T\d{6})(\d{6})?Z\.json(?:\.gz)?$')
+PATTERN = re.compile(r'service_alerts_(\d{8}T\d{6})(\d{6})?Z\.(?:json(?:\.gz)?|pb\.gz)$')
 DDL = '''
 CREATE TABLE IF NOT EXISTS raw_sa_snapshots (
  snapshot_timestamp TIMESTAMPTZ PRIMARY KEY, feed_timestamp TIMESTAMPTZ,
@@ -47,12 +49,18 @@ def epoch(value):
     return None if value is None else datetime.fromtimestamp(int(value), timezone.utc)
 
 
+def read_feed(path):
+    if path.name.endswith('.pb.gz'):
+        return to_json_feed(gzip.decompress(path.read_bytes()))
+    opener = gzip.open if path.suffix == '.gz' else open
+    with opener(path, 'rt', encoding='utf-8') as handle:
+        return json.load(handle)
+
+
 def load_snapshot(con, path, timestamp):
     if con.execute('SELECT 1 FROM raw_sa_snapshots WHERE snapshot_timestamp = ?', [timestamp]).fetchone():
         return False
-    opener = gzip.open if path.suffix == '.gz' else open
-    with opener(path, 'rt', encoding='utf-8') as handle:
-        feed = json.load(handle)
+    feed = read_feed(path)
     header = feed['header']
     if header.get('incrementality', 'FULL_DATASET') not in ('FULL_DATASET', 0):
         raise ValueError('Expected full dataset')

@@ -1,5 +1,7 @@
-"""Collect one complete GTFS Service Alerts snapshot as compressed JSON.
+"""Collect one complete GTFS Service Alerts snapshot, compressed.
 
+The default stores the provider's JSON test feed. --binary stores the official
+Protocol Buffers feed unchanged (.pb.gz); the loader converts it on read.
 Run from any directory. Credentials are read from the environment or the
 project's .env file. Railway classification belongs to daily processing.
 """
@@ -13,7 +15,8 @@ from urllib.request import Request, urlopen
 from tempfile import NamedTemporaryFile
 
 ROOT = Path(__file__).resolve().parents[1]
-URL = 'https://api.opentransportdata.swiss/la/gtfs-sa/?format=json'
+BINARY_URL = 'https://api.opentransportdata.swiss/la/gtfs-sa/'
+URL = BINARY_URL + '?format=json'
 
 
 def get_token():
@@ -31,11 +34,11 @@ def get_token():
     raise ValueError('GTFSSA_API_TOKEN is missing')
 
 
-def collect():
-    request = Request(URL, headers={
+def collect(binary=False):
+    request = Request(BINARY_URL if binary else URL, headers={
         'Authorization': f'Bearer {get_token()}',
         'User-Agent': 'SBB-Swiss-Rail-Analytics/1.0',
-        'Accept': 'application/json',
+        'Accept': 'application/octet-stream' if binary else 'application/json',
         'Accept-Encoding': 'gzip',
     })
     with urlopen(request, timeout=120) as response:
@@ -43,7 +46,11 @@ def collect():
         if response.headers.get('Content-Encoding', '').lower() == 'gzip':
             payload = gzip.decompress(payload)
     collected = datetime.now(timezone.utc)
-    feed = json.loads(payload)
+    if binary:
+        from gtfs_sa_binary import to_json_feed
+        feed = to_json_feed(payload)
+    else:
+        feed = json.loads(payload)
     if not isinstance(feed, dict) or not isinstance(feed.get('header'), dict):
         raise ValueError('Invalid GTFS-SA feed header')
     header = feed['header']
@@ -59,7 +66,7 @@ def collect():
         raise ValueError('Duplicate alert IDs in snapshot')
     folder = Path(os.environ.get('SBB_DATA_PATH', ROOT / 'data')) / 'raw' / 'service_alerts'
     folder.mkdir(parents=True, exist_ok=True)
-    path = folder / f'service_alerts_{collected:%Y%m%dT%H%M%S%fZ}.json.gz'
+    path = folder / f"service_alerts_{collected:%Y%m%dT%H%M%S%fZ}.{'pb' if binary else 'json'}.gz"
     temporary = None
     try:
         with NamedTemporaryFile(dir=folder, suffix='.part', delete=False) as handle:
@@ -79,11 +86,12 @@ def collect():
     if saved_path.is_relative_to(ROOT):
         saved_path = saved_path.relative_to(ROOT)
     print(f'Saved: {saved_path}')
+    return path, collected, header.get('timestamp'), len(entities)
 
 
 if __name__ == '__main__':
     try:
-        collect()
+        collect(binary='--binary' in sys.argv[1:])
     except Exception as exc:
         print(f'Collection failed ({type(exc).__name__}): {exc}', file=sys.stderr)
         sys.exit(1)
