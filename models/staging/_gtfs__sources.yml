@@ -1,0 +1,34 @@
+
+version: 2
+
+sources:
+  - name: gtfs
+    schema: main
+    description: >
+      Historical GTFS timetable snapshots provided by Swiss Open
+      Transport Data and retained within the rolling analysis window.
+
+    tables:
+      - name: raw_gtfs_routes
+        description: Public transport routes and transport type codes.
+
+      - name: raw_gtfs_trips
+        description: Scheduled journeys and associated services.
+
+      - name: raw_gtfs_stops
+        description: Stations, stops, platforms and geographic coordinates.
+
+      - name: raw_gtfs_calendar
+        description: Regular weekly service schedules and validity dates.
+
+      - name: raw_gtfs_calendar_dates
+        description: Exceptions to regular scheduled service dates.
+
+      - name: raw_gtfs_stop_times
+        description: Planned stop sequences for scheduled journeys.
+
+      - name: raw_gtfs_snapshots
+        description: >
+          Resource-scoped manifest of retained archives, with filename vintage,
+          annual validity, availability metadata and validated input fingerprints.
+          The loader replaces this manifest transactionally with the GTFS payload.

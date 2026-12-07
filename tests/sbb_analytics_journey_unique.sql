@@ -1,0 +1,1 @@
+select daily_journey_key from {{ ref('mart_journey_performance') }} group by 1 having count(*)<>1 or daily_journey_key is null

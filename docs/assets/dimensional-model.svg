@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 602" role="img" aria-labelledby="title desc"><title id="title">Dimensional model</title><desc id="desc">Date, station, operator and route dimensions describe journey-stop observations. The bridge links observations to retained Service Alerts versions, which can have explicit active periods.</desc>
+<g font-family="system-ui, sans-serif"><rect width="860" height="602" rx="16" fill="#F4F5F7"/>
+<rect x="23" y="23" width="5" height="27" rx="2" fill="#DC1025"/>
+<text x="41" y="45" font-size="25" font-weight="720" text-anchor="start" fill="#25282D" >Railway dimensional model</text>
+<rect x="520" y="32" width="11" height="11" rx="2" fill="#25282D"/>
+<text x="536" y="43" font-size="13" font-weight="650" text-anchor="start" fill="#25282D" >Dimension</text>
+<rect x="648" y="32" width="11" height="11" rx="2" fill="#DC1025"/>
+<text x="664" y="43" font-size="13" font-weight="650" text-anchor="start" fill="#25282D" >Fact</text>
+<rect x="730" y="32" width="11" height="11" rx="2" fill="#9CA3AF"/>
+<text x="746" y="43" font-size="13" font-weight="650" text-anchor="start" fill="#25282D" >Bridge</text>
+<path d="M116 144V158H83V250" fill="none" stroke="#505968" stroke-width="1.4" />
+<text x="123" y="157" font-size="12" font-weight="650" text-anchor="start" fill="#505968" >1</text>
+<text x="89" y="244" font-size="12" font-weight="650" text-anchor="start" fill="#505968" >0..*</text>
+<rect x="22" y="66" width="188" height="78" rx="8" fill="#FFFFFF"/>
+<rect x="22" y="66" width="188" height="35" rx="8" fill="#25282D"/>
+<rect x="22" y="93" width="188" height="8" rx="0" fill="#25282D"/>
+<text x="34" y="89" font-size="14.5" font-weight="720" text-anchor="start" fill="#FFFFFF" >dim_date</text>
+<rect x="34" y="108" width="43" height="19" rx="4" fill="#F4F5F7"/>
+<text x="55.5" y="122" font-size="11" font-weight="760" text-anchor="middle" fill="#505968" >PK</text>
+<text x="86" y="122" font-size="14.5" font-weight="510" text-anchor="start" fill="#25282D" >date_key</text>
+<path d="M323 144V177H165V250" fill="none" stroke="#505968" stroke-width="1.4" />
+<text x="330" y="157" font-size="12" font-weight="650" text-anchor="start" fill="#505968" >0..1</text>
+<text x="171" y="244" font-size="12" font-weight="650" text-anchor="start" fill="#505968" >0..*</text>
+<rect x="229" y="66" width="188" height="78" rx="8" fill="#FFFFFF"/>
+<rect x="229" y="66" width="188" height="35" rx="8" fill="#25282D"/>
+<rect x="229" y="93" width="188" height="8" rx="0" fill="#25282D"/>
+<text x="241" y="89" font-size="14.5" font-weight="720" text-anchor="start" fill="#FFFFFF" >dim_station</text>
+<rect x="241" y="108" width="43" height="19" rx="4" fill="#F4F5F7"/>
+<text x="262.5" y="122" font-size="11" font-weight="760" text-anchor="middle" fill="#505968" >PK</text>
+<text x="293" y="122" font-size="14.5" font-weight="510" text-anchor="start" fill="#25282D" >station_key</text>
+<path d="M530 144V196H248V250" fill="none" stroke="#505968" stroke-width="1.4" />
+<text x="537" y="157" font-size="12" font-weight="650" text-anchor="start" fill="#505968" >0..1</text>
+<text x="254" y="244" font-size="12" font-weight="650" text-anchor="start" fill="#505968" >0..*</text>
+<rect x="436" y="66" width="188" height="78" rx="8" fill="#FFFFFF"/>
+<rect x="436" y="66" width="188" height="35" rx="8" fill="#25282D"/>
+<rect x="436" y="93" width="188" height="8" rx="0" fill="#25282D"/>
+<text x="448" y="89" font-size="14.5" font-weight="720" text-anchor="start" fill="#FFFFFF" >dim_operator</text>
+<rect x="448" y="108" width="43" height="19" rx="4" fill="#F4F5F7"/>
+<text x="469.5" y="122" font-size="11" font-weight="760" text-anchor="middle" fill="#505968" >PK</text>
+<text x="500" y="122" font-size="14.5" font-weight="510" text-anchor="start" fill="#25282D" >operator_key</text>
+<path d="M737 144V215H333V250" fill="none" stroke="#505968" stroke-width="1.4" />
+<text x="744" y="157" font-size="12" font-weight="650" text-anchor="start" fill="#505968" >0..1</text>
+<text x="339" y="244" font-size="12" font-weight="650" text-anchor="start" fill="#505968" >0..*</text>
+<rect x="643" y="66" width="188" height="78" rx="8" fill="#FFFFFF"/>
+<rect x="643" y="66" width="188" height="35" rx="8" fill="#25282D"/>
+<rect x="643" y="93" width="188" height="8" rx="0" fill="#25282D"/>
+<text x="655" y="89" font-size="14.5" font-weight="720" text-anchor="start" fill="#FFFFFF" >dim_route</text>
+<rect x="655" y="108" width="43" height="19" rx="4" fill="#F4F5F7"/>
+<text x="676.5" y="122" font-size="11" font-weight="760" text-anchor="middle" fill="#505968" >PK</text>
+<text x="707" y="122" font-size="14.5" font-weight="510" text-anchor="start" fill="#25282D" >route_key</text>
+<path d="M391 295H469 M650 354V412 M469 462H391" fill="none" stroke="#505968" stroke-width="1.6" />
+<text x="401" y="287" font-size="12" font-weight="650" text-anchor="start" fill="#505968" >1</text>
+<text x="439" y="287" font-size="12" font-weight="650" text-anchor="start" fill="#505968" >0..*</text>
+<text x="658" y="381" font-size="12" font-weight="650" text-anchor="start" fill="#505968" >0..*</text>
+<text x="658" y="405" font-size="12" font-weight="650" text-anchor="start" fill="#505968" >1</text>
+<text x="402" y="453" font-size="12" font-weight="650" text-anchor="start" fill="#505968" >0..*</text>
+<text x="452" y="453" font-size="12" font-weight="650" text-anchor="start" fill="#505968" >1</text>
+<rect x="22" y="250" width="369" height="182" rx="8" fill="#FFFFFF"/>
+<rect x="22" y="250" width="369" height="35" rx="8" fill="#DC1025"/>
+<rect x="22" y="277" width="369" height="8" rx="0" fill="#DC1025"/>
+<text x="34" y="273" font-size="14.5" font-weight="720" text-anchor="start" fill="#FFFFFF" >fct_journey_stop_performance</text>
+<rect x="34" y="292" width="43" height="19" rx="4" fill="#F4F5F7"/>
+<text x="55.5" y="306" font-size="11" font-weight="760" text-anchor="middle" fill="#505968" >PK</text>
+<text x="86" y="306" font-size="14.5" font-weight="510" text-anchor="start" fill="#25282D" >observation_key</text>
+<rect x="34" y="318" width="43" height="19" rx="4" fill="#F4F5F7"/>
+<text x="55.5" y="332" font-size="11" font-weight="760" text-anchor="middle" fill="#505968" >FK</text>
+<text x="86" y="332" font-size="14.5" font-weight="510" text-anchor="start" fill="#25282D" >date_key</text>
+<rect x="34" y="344" width="43" height="19" rx="4" fill="#F4F5F7"/>
+<text x="55.5" y="358" font-size="11" font-weight="760" text-anchor="middle" fill="#505968" >FK</text>
+<text x="86" y="358" font-size="14.5" font-weight="510" text-anchor="start" fill="#25282D" >station_key</text>
+<rect x="34" y="370" width="43" height="19" rx="4" fill="#F4F5F7"/>
+<text x="55.5" y="384" font-size="11" font-weight="760" text-anchor="middle" fill="#505968" >FK</text>
+<text x="86" y="384" font-size="14.5" font-weight="510" text-anchor="start" fill="#25282D" >operator_key</text>
+<rect x="34" y="396" width="43" height="19" rx="4" fill="#F4F5F7"/>
+<text x="55.5" y="410" font-size="11" font-weight="760" text-anchor="middle" fill="#505968" >FK</text>
+<text x="86" y="410" font-size="14.5" font-weight="510" text-anchor="start" fill="#25282D" >route_key</text>
+<rect x="469" y="250" width="362" height="104" rx="8" fill="#FFFFFF"/>
+<rect x="469" y="250" width="362" height="35" rx="8" fill="#9CA3AF"/>
+<rect x="469" y="277" width="362" height="8" rx="0" fill="#9CA3AF"/>
+<text x="481" y="273" font-size="14.5" font-weight="720" text-anchor="start" fill="#25282D" >bridge_service_alert_observation</text>
+<rect x="481" y="292" width="43" height="19" rx="4" fill="#F4F5F7"/>
+<text x="502.5" y="306" font-size="11" font-weight="760" text-anchor="middle" fill="#505968" >PK, FK</text>
+<text x="533" y="306" font-size="14.5" font-weight="510" text-anchor="start" fill="#25282D" >observation_key</text>
+<rect x="481" y="318" width="43" height="19" rx="4" fill="#F4F5F7"/>
+<text x="502.5" y="332" font-size="11" font-weight="760" text-anchor="middle" fill="#505968" >PK, FK</text>
+<text x="533" y="332" font-size="14.5" font-weight="510" text-anchor="start" fill="#25282D" >alert_version_id</text>
+<rect x="469" y="412" width="362" height="78" rx="8" fill="#FFFFFF"/>
+<rect x="469" y="412" width="362" height="35" rx="8" fill="#25282D"/>
+<rect x="469" y="439" width="362" height="8" rx="0" fill="#25282D"/>
+<text x="481" y="435" font-size="14.5" font-weight="720" text-anchor="start" fill="#FFFFFF" >dim_service_alert</text>
+<rect x="481" y="454" width="43" height="19" rx="4" fill="#F4F5F7"/>
+<text x="502.5" y="468" font-size="11" font-weight="760" text-anchor="middle" fill="#505968" >PK</text>
+<text x="533" y="468" font-size="14.5" font-weight="510" text-anchor="start" fill="#25282D" >alert_version_id</text>
+<rect x="22" y="444" width="369" height="104" rx="8" fill="#FFFFFF"/>
+<rect x="22" y="444" width="369" height="35" rx="8" fill="#DC1025"/>
+<rect x="22" y="471" width="369" height="8" rx="0" fill="#DC1025"/>
+<text x="34" y="467" font-size="14.5" font-weight="720" text-anchor="start" fill="#FFFFFF" >fct_service_alert</text>
+<rect x="34" y="486" width="43" height="19" rx="4" fill="#F4F5F7"/>
+<text x="55.5" y="500" font-size="11" font-weight="760" text-anchor="middle" fill="#505968" >PK</text>
+<text x="86" y="500" font-size="14.5" font-weight="510" text-anchor="start" fill="#25282D" >alert_period_key</text>
+<rect x="34" y="512" width="43" height="19" rx="4" fill="#F4F5F7"/>
+<text x="55.5" y="526" font-size="11" font-weight="760" text-anchor="middle" fill="#505968" >FK</text>
+<text x="86" y="526" font-size="14.5" font-weight="510" text-anchor="start" fill="#25282D" >alert_version_id</text>
+<text x="22" y="583" font-size="13" font-weight="550" text-anchor="start" fill="#505968" >PK Primary key   ·   FK Foreign key   ·   * Many</text>
+</g></svg>

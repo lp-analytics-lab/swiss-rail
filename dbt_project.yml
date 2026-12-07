@@ -1,0 +1,22 @@
+name: 'swiss_rail'
+version: '1.0.0'
+
+profile: 'swiss_rail'
+
+# Approved analytical rules. Changing a value requires business-rule approval.
+vars:
+  punctuality_threshold_seconds: 180
+  moderate_delay_threshold_seconds: 300
+  severe_delay_threshold_seconds: 900
+  significant_journey_delay_threshold_seconds: 300
+  minimum_publication_coverage: 0.60
+
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+
+clean-targets:
+  - "target"
+  - "dbt_packages"

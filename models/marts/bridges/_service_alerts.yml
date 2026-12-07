@@ -1,0 +1,28 @@
+version: 2
+models:
+- name: bridge_service_alert_observation
+  description: One row per observation_key and alert_id (carried by the alert_version_id in force at the observation), representing retrospective overlap with the version's own scope. version_evidence states how the version in force is supported (contemporaneous, between_sightings, after_last_sighting, before_first_sighting).
+  columns:
+  - name: alert_version_id
+    description: Retained version key in dim_service_alert.
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('dim_service_alert')
+          field: alert_version_id
+  - name: version_evidence
+    description: Collection evidence behind the version choice; before_first_sighting links are retrospective (collection began 2026-12-01).
+    data_tests:
+    - not_null
+    - accepted_values:
+        arguments:
+          values: [contemporaneous, between_sightings, after_last_sighting, before_first_sighting]
+  - name: observation_key
+    description: Retained observation key in fct_journey_stop_performance.
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('fct_journey_stop_performance')
+          field: observation_key

@@ -1,0 +1,39 @@
+version: 2
+models:
+- name: dim_service_alert
+  description: One retained alert version; sighting timestamps describe retained snapshots
+    only.
+  columns:
+  - name: alert_version_id
+    description: Unique content-hash identifier for a retained alert version.
+    data_tests:
+    - unique
+    - not_null
+  - name: railway_status
+    description: Rail relevance derived from available GTFS selector evidence.
+    data_tests:
+    - not_null
+    - accepted_values:
+        arguments:
+          values:
+          - railway_candidate
+          - mixed
+          - nonrail_candidate
+          - unresolved
+  - name: first_seen_at
+    description: Earliest retained sighting, not publication time.
+    data_tests: &id001 []
+  - name: last_seen_at
+    description: Latest sighting in the retained snapshots.
+    data_tests: *id001
+  - name: snapshot_count
+    description: Number of retained snapshots that include this version.
+    data_tests: *id001
+  - name: selector_count
+    description: Count of supplied informed-entity selectors.
+  - name: withheld_trip_selector_count
+    description: Trip selectors with no timed association in the retained operating window.
+      This includes selectors outside that window and selectors with insufficient matching evidence.
+  - name: unsupported_selector_count
+    description: Selectors classified as other at staging.
+    data_tests: *id001

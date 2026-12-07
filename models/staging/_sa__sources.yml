@@ -1,0 +1,17 @@
+version: 2
+
+sources:
+  - name: service_alerts
+    schema: main
+    description: Retained local snapshots from the Swiss GTFS Realtime Service Alerts feed.
+    tables:
+      - name: raw_sa_alerts
+        description: One row per distinct alert content version.
+      - name: raw_sa_active_periods
+        description: Explicit source periods keyed by alert version and period index.
+      - name: raw_sa_informed_entities
+        description: Source selectors keyed by alert version and selector index.
+      - name: raw_sa_snapshots
+        description: One row per collection timestamp, with source filename and feed metadata.
+      - name: raw_sa_snapshot_alerts
+        description: Distinct collection timestamp and alert version memberships.

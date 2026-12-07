@@ -1,0 +1,7 @@
+swiss_rail:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: databases/dev.duckdb
+      schema: main

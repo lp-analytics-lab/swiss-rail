@@ -1,0 +1,217 @@
+version: 2
+
+models:
+  - name: mart_service_reliability
+    description: >
+      One row per retained railway stop observation. Use for observation filters,
+      source distributions, and detail calculations that cannot be rolled up.
+      Valid REAL, ESTIMATED and FORECAST measurements contribute to headlines.
+      Original signed delays and validated changes retain their provenance.
+    columns:
+      - name: observation_key
+        description: Unique observation key, including the occurrence of an identical source row.
+      - name: daily_journey_key
+        description: Identified journey on its operating date. NULL if date or journey identifier is unavailable.
+      - name: service_category
+        description: "Train category from explicit labels: IC, IR, RE, S-Bahn, Regional, Other, Conflict or Unknown."
+      - name: service_classification_source
+        description: Actuals, GTFS, Both, Conflict or None. Both represents recognised labels agreeing on category.
+      - name: arrival_delay_seconds
+        description: Valid signed arrival delay. Missing or ineligible measurements are NULL.
+      - name: departure_delay_seconds
+        description: Valid signed departure delay. Early departures have negative values.
+      - name: arrival_lateness_seconds
+        description: Arrival delay clipped at zero for valid arrivals. NULL measurements remain NULL.
+      - name: departure_lateness_seconds
+        description: Departure delay clipped at zero for valid departures. NULL measurements remain NULL.
+      - name: station_delay_change_seconds
+        description: Valid signed change from arrival to departure at the same observation.
+      - name: segment_delay_change_seconds
+        description: Valid signed change from the previous observed departure to the current arrival.
+      - name: has_previous_observed_stop
+        description: The validated sequence identifies a previous observed stop. A pair may span missing timetable stops.
+      - name: has_observed_segment_opportunity
+        description: >
+          Additive receiving-observation flag assigned across the full identified
+          journey before filtering. Each journey contributes n minus one opportunities.
+          When order is unavailable a deterministic anchor preserves the count without
+          creating a measurement or asserting adjacency.
+      - name: matched_alert_count
+        description: Count of associated alert versions. Use the bridge as a filter for selected versions.
+    config:
+      meta:
+        detail_metrics:
+          threshold_sensitivity:
+            label: Punctuality threshold sensitivity
+            definition: Compare strict cuts at 60, 180 and 300 seconds over identical valid arrival records.
+          delay_quantiles:
+            status: convention_pending
+            definition: Use eligible detail values. Distinguish signed delay of non-punctual arrivals from nonnegative lateness of all valid arrivals.
+          station_dwell_and_segment_travel:
+            unit: seconds
+            definition: Use the validated scheduled and reported dwell or travel columns. Compare on jointly measured records and report the paired count.
+          cancellations_and_additional_service:
+            definition: Count observation flags is_cancelled and is_additional_journey separately. A scheduled-service cancellation rate is outside scope.
+
+  - name: mart_journey_performance
+    description: >
+      One row per identified operating-date journey. Use for train journey counts,
+      endpoint performance and timeline eligibility. To discover journeys by station,
+      select journey keys from detail first and fetch full sequences for those keys.
+    columns:
+      - name: daily_journey_key
+        description: Unique daily journey key shared with observation detail.
+      - name: service_category
+        description: Journey-level category. Recognised observation disagreements are retained as Conflict.
+      - name: has_expected_timetable
+        description: An expected stop pattern is available for the resolved trip and edition.
+      - name: is_timetable_exact_complete
+        description: Exactly one observation per expected stop sequence.
+      - name: has_valid_timetable_endpoint_measurements
+        description: Both origin departure and terminal arrival delays are valid and uniquely matched.
+      - name: confirmed_initial_departure_delay_seconds
+        description: Signed validated departure delay at the genuine timetable origin, otherwise NULL.
+      - name: confirmed_terminal_arrival_delay_seconds
+        description: Signed validated arrival delay at the genuine timetable destination, otherwise NULL.
+      - name: is_delay_timeline_eligible
+        description: The complete and reliably ordered signed change chain reconciles from initial departure to terminal arrival.
+      - name: has_significant_delay
+        description: The largest valid arrival or departure delay strictly exceeds the significant journey threshold. NULL when unmeasured.
+
+  - name: mart_route_daily
+    description: >
+      Observation components by operating date, operator_key, route_key and direction_id.
+      Coverage opportunity counts are additive across disjoint groups. Include unknown
+      dimension keys in overall counts. Use arbitrarily filtered detail
+      for dimensions absent from this grain, including train category.
+
+  - name: mart_station_daily
+    description: >
+      Observation components by operating date, station_key, operator_key, route_key
+      and direction_id. Segment opportunities use the receiving observation station.
+      Station groups contain observations, so distinct journeys
+      can overlap across groups.
+
+  - name: mart_station_hourly
+    description: >
+      Station daily grain plus the scheduled local stop hour. The operating date
+      stays attached to after-midnight services. Use detail for an arrival-specific
+      or departure-specific hour. No fixed rush-hour bands are defined.
+    columns:
+      - name: scheduled_hour
+        description: Hour of the shared scheduled stop timestamp, or NULL when unavailable.
+
+  - name: mart_service_alert_performance
+    description: >
+      One row per retained alert version, including versions without matched observations.
+      Supported station, route and dated Swiss journey selectors require a valid
+      explicit period. Swiss GTFS-SA tripId is matched as SJYID to the unique
+      calendar-active journey in the selected timetable. The retained Swiss feed
+      also supplies an explicit SJYID in originalTripId alongside a generated ID.
+      Conflicting SJYIDs and unsupported selector combinations stay unassociated.
+      Associated measurements describe retrospective overlap. Filter detail with a
+      bridge semi-join for multiple alert versions and calculate coverage over the
+      distinct observations in scope. Summed per-version values can
+      double-count observations and journeys. Alert sighting and active dates differ
+      from observation operating dates.
+    columns:
+      - name: alert_version_id
+        description: Unique retained version identifier. Count distinct versions when reporting Service alerts.
+      - name: matched_observation_count
+        description: Associated observations for this version, zero if no matches.
+      - name: associated_journey_count
+        description: Distinct identified journeys for this version. NULL on unmatched versions.
+
+  - name: mart_data_quality_daily
+    description: >
+      One row per operating date. Contains additive coverage counts and analytical
+      components for date rollups. For other filters use the matching detail or
+      journey grain and calculate coverage after filtering. Aggregate eligibility
+      uses the minimum_publication_coverage dbt variable alongside reliable
+      matching, valid measurements, appropriate grain and representative populations.
+      Report coverage even when an aggregate and its associated insights are suppressed.
+      Individually validated journey timelines keep their own eligibility rules.
+    columns:
+      - name: observation_count
+        description: All retained observations, including unmatched, excess and ineligible records.
+      - name: identified_journey_count
+        description: Identified operating-date journeys. Missing identity is tracked separately at observation grain.
+      - name: scheduled_arrival_opportunity_count
+        description: Source-scheduled arrivals, including cancelled and pass-through observations where the schedule is present.
+      - name: scheduled_departure_opportunity_count
+        description: Source-scheduled departures, including cancelled and pass-through observations where the schedule is present.
+      - name: scheduled_station_change_opportunity_count
+        description: Observations with both source-scheduled events. Shared by station change and dwell coverage.
+      - name: station_dwell_valid_count
+        description: Observations with a validated reported station dwell.
+      - name: segment_travel_valid_count
+        description: Observations with a validated reported segment travel time.
+      - name: observed_segment_opportunity_count
+        description: Additive observed pair opportunities, including identified journeys with unavailable ordering.
+      - name: ordered_segment_opportunity_count
+        description: Observations with a validated previous observed stop.
+      - name: timeline_candidate_journey_count
+        description: Exact-complete, reliably ordered journeys of at least two stops with both valid endpoints.
+      - name: timeline_eligible_journey_count
+        description: Journeys with a fully reconciled delay timeline.
+    config:
+      meta:
+        reference_sql: analyses/sbb_reference_metrics.sql
+        aggregation: >
+          Sum components across disjoint groups before dividing. Use MAX of group
+          maxima and compute quantiles from eligible detail. Rates are fractions;
+          zero denominators return NULL. Coverage uses the actual filtered population.
+        metrics:
+          arrival_punctuality: {label: Arrival punctuality, unit: fraction, tooltip: Share of valid arrivals below the punctuality threshold.}
+          departure_punctuality: {label: Departure punctuality, unit: fraction, tooltip: Share of valid departures below the lateness threshold.}
+          arrival_non_punctuality: {label: Arrival non-punctuality, unit: fraction, tooltip: Share of valid arrivals at or above the punctuality threshold.}
+          departure_non_punctuality: {label: Departure non-punctuality, unit: fraction, tooltip: Share of valid departures at or above the lateness threshold.}
+          average_delay_minutes: {label: Average delay, unit: minutes, tooltip: Mean delay among valid non-punctual arrivals.}
+          average_lateness_minutes: {label: Average lateness, unit: minutes, tooltip: Mean nonnegative delay across all valid arrivals.}
+          worst_arrival_delay_seconds: {label: Worst delay, unit: seconds, tooltip: Maximum nonnegative arrival delay.}
+          severe_delay_rate: {label: Severe delay rate, unit: fraction, tooltip: Share of all valid arrivals in the severe band.}
+          late_arrival_minor_share: {label: Minor delay share, unit: fraction, tooltip: Share of late arrivals in the minor band.}
+          late_arrival_moderate_share: {label: Moderate delay share, unit: fraction, tooltip: Share of late arrivals in the moderate band.}
+          late_arrival_severe_share: {label: Severe delay share, unit: fraction, tooltip: Share of late arrivals in the severe band.}
+          early_departure_rate: {label: Early departure rate, unit: fraction, tooltip: Share of valid departures before scheduled time.}
+          station_accumulated_seconds: {label: Station delay accumulation, unit: seconds}
+          station_recovered_seconds: {label: Station delay recovery, unit: seconds}
+          station_net_change_seconds: {label: Net station delay change, unit: seconds}
+          segment_accumulated_seconds: {label: Segment delay accumulation, unit: seconds}
+          segment_recovered_seconds: {label: Segment delay recovery, unit: seconds}
+          segment_net_change_seconds: {label: Net segment delay change, unit: seconds}
+          observations: {label: Observations, unit: count}
+          train_journeys: {label: Train journeys, unit: count}
+          late_arrivals: {label: Late arrivals, unit: count}
+          cancelled_observations: {label: Cancelled observations, unit: count}
+          alert_associated_observations: {label: Alert-associated observations, unit: count}
+        coverage:
+          arrival: {numerator: all_arrival_valid_count, denominator: scheduled_arrival_opportunity_count}
+          departure: {numerator: all_departure_valid_count, denominator: scheduled_departure_opportunity_count}
+          station_change: {numerator: station_valid_count, denominator: scheduled_station_change_opportunity_count}
+          station_dwell: {numerator: station_dwell_valid_count, denominator: scheduled_station_change_opportunity_count}
+          segment_change: {numerator: segment_valid_count, denominator: observed_segment_opportunity_count}
+          segment_travel: {numerator: segment_travel_valid_count, denominator: observed_segment_opportunity_count}
+          timeline: {numerator: timeline_eligible_journey_count, denominator: identified_journey_count}
+        publication: >
+          Arrival coverage gates arrival punctuality, delay, lateness and severity.
+          Departure coverage gates departure punctuality and early departure. Dwell,
+          station change, travel, segment change and aggregate timeline coverage are
+          checked separately. Keep overall observation coverage as a quality indicator.
+          Use journey grain for filtered timeline counts and retain eligible individual
+          timelines even when a population-level aggregate is suppressed.
+        quality_metrics: >
+          The reference SQL defines observation and scheduled-opportunity measurement
+          coverage, station/route/operator matching, timetable matching, exact completeness,
+          endpoints, timeline coverage, classification and agreement, and source shares.
+          It also exposes anomaly, conflict, unknown and missing identity counts.
+          Unrecognised nonblank source statuses count toward quality diagnostics
+          and retain their source values. They are ineligible for performance metrics.
+          Alert collection quality uses completed selected Europe/Zurich operating
+          dates. Each elapsed hourly slot counts once, including across daylight
+          saving changes. Observed continuity begins in the first retained snapshot's
+          slot. Retention obscures the actual monitoring start. The longest gap is
+          measured between snapshots within consecutive selected dates. Latest
+          retained collection can include the current day. These time-based feed
+          indicators are independent of performance coverage and cannot establish
+          whether an alert was missed.

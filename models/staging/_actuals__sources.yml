@@ -1,0 +1,8 @@
+version: 2
+
+sources:
+  - name: actuals
+    schema: main
+    tables:
+      - name: raw_actuals
+        description: Railway observations from Actual Data v2 for the retained operating dates.

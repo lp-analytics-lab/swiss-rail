@@ -1,0 +1,205 @@
+version: 2
+models:
+- name: dim_station
+  description: Observed SCD2 history; conflicting same-day attribute sets excluded;
+    late or revised dates at or before watermark not applied.
+  columns:
+  - name: station_key
+    description: Deterministic version key from business identifier and validity start.
+    data_tests:
+    - unique
+    - not_null
+  - name: station_business_id
+    description: Business identifier used to match a station version to an observed stop.
+    data_tests:
+    - not_null
+  - name: station_id
+    description: 'Observed source attribute: station id'
+  - name: station_name
+    description: 'Observed source attribute: station name'
+  - name: station_sloid
+    description: 'Observed source attribute: station sloid'
+  - name: latitude
+    description: 'Observed source attribute: latitude'
+  - name: longitude
+    description: 'Observed source attribute: longitude'
+  - name: valid_from
+    description: First observed date of version.
+    data_tests:
+    - not_null
+  - name: valid_to
+    description: Exclusive next observed change date; null for current.
+    data_tests: []
+  - name: last_seen_on
+    description: Latest accepted observation date for version.
+    data_tests:
+    - not_null
+  - name: attribute_hash
+    description: Hash of tracked attributes.
+    data_tests:
+    - not_null
+  - name: is_current
+    description: True for latest known version, not proof of active service.
+    data_tests:
+    - not_null
+- name: dim_operator
+  description: Observed SCD2 history; conflicting same-day attribute sets excluded;
+    late or revised dates at or before watermark not applied.
+  columns:
+  - name: operator_key
+    description: Deterministic version key from business identifier and validity start.
+    data_tests:
+    - unique
+    - not_null
+  - name: operator_id
+    description: Actual Data operator identifier.
+    data_tests:
+    - not_null
+  - name: operator_code
+    description: 'Observed source attribute: operator code'
+  - name: operator_name
+    description: 'Observed source attribute: operator name'
+  - name: valid_from
+    description: First observed date of version.
+    data_tests:
+    - not_null
+  - name: valid_to
+    description: Exclusive next observed change date; null for current.
+    data_tests: []
+  - name: last_seen_on
+    description: Latest accepted observation date for version.
+    data_tests:
+    - not_null
+  - name: attribute_hash
+    description: Hash of tracked attributes.
+    data_tests:
+    - not_null
+  - name: is_current
+    description: True for latest known version, not proof of active service.
+    data_tests:
+    - not_null
+- name: dim_route
+  description: Observed SCD2 history; conflicting same-day attribute sets excluded;
+    late or revised dates at or before watermark not applied.
+  columns:
+  - name: route_key
+    description: Deterministic version key from business identifier and validity start.
+    data_tests:
+    - unique
+    - not_null
+  - name: route_business_id
+    description: Business identifier derived from agency and route ID.
+    data_tests:
+    - not_null
+  - name: agency_id
+    description: 'Observed source attribute: agency id'
+  - name: route_id
+    description: 'Observed source attribute: route id'
+  - name: route_short_name
+    description: 'Observed source attribute: route short name'
+  - name: route_long_name
+    description: 'Observed source attribute: route long name'
+  - name: route_desc
+    description: 'Observed source attribute: route desc'
+  - name: route_type
+    description: 'Observed source attribute: route type'
+  - name: valid_from
+    description: First observed date of version.
+    data_tests:
+    - not_null
+  - name: valid_to
+    description: Exclusive next observed change date; null for current.
+    data_tests: []
+  - name: last_seen_on
+    description: Latest accepted observation date for version.
+    data_tests:
+    - not_null
+  - name: attribute_hash
+    description: Hash of tracked attributes.
+    data_tests:
+    - not_null
+  - name: is_current
+    description: True for latest known version, not proof of active service.
+    data_tests:
+    - not_null
+- name: dim_date
+  description: "One row per calendar day 2020\u20132035, ISO weeks."
+  columns:
+  - name: date_key
+    description: date key
+    data_tests:
+    - unique
+    - not_null
+  - name: date_day
+    description: date day
+    data_tests:
+    - unique
+    - not_null
+  - name: year
+    description: year
+    data_tests:
+    - not_null
+  - name: quarter
+    description: quarter
+    data_tests:
+    - not_null
+  - name: month
+    description: month
+    data_tests:
+    - not_null
+  - name: month_name
+    description: month name
+    data_tests:
+    - not_null
+  - name: year_month
+    description: year month
+    data_tests:
+    - not_null
+  - name: iso_year
+    description: iso year
+    data_tests:
+    - not_null
+  - name: iso_week
+    description: iso week
+    data_tests:
+    - not_null
+  - name: iso_year_week
+    description: iso year week
+    data_tests:
+    - not_null
+  - name: day_of_month
+    description: day of month
+    data_tests:
+    - not_null
+  - name: day_of_year
+    description: day of year
+    data_tests:
+    - not_null
+  - name: day_of_week
+    description: day of week
+    data_tests:
+    - not_null
+  - name: day_name
+    description: day name
+    data_tests:
+    - not_null
+  - name: is_weekend
+    description: is weekend
+    data_tests:
+    - not_null
+  - name: week_start_date
+    description: week start date
+    data_tests:
+    - not_null
+  - name: month_start_date
+    description: month start date
+    data_tests:
+    - not_null
+  - name: quarter_start_date
+    description: quarter start date
+    data_tests:
+    - not_null
+  - name: year_start_date
+    description: year start date
+    data_tests:
+    - not_null

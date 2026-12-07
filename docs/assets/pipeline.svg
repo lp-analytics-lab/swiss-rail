@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 360" role="img" aria-labelledby="title desc"><title id="title">Architecture</title><desc id="desc">Actual Data, the timetable and Service Alerts feed Python and DuckDB. dbt transforms the inputs and local route-type seed into seven analytical marts.</desc>
+<g font-family="system-ui, sans-serif"><rect width="860" height="360" rx="16" fill="#F4F5F7"/>
+<rect x="23" y="24" width="5" height="26" rx="2" fill="#DC1025"/>
+<text x="41" y="45" font-size="25" font-weight="720" text-anchor="start" fill="#25282D" >From rail data to analysis</text>
+<rect x="25" y="67" width="246" height="249" rx="9" fill="#FFFFFF"/>
+<rect x="25" y="67" width="246" height="44" rx="8" fill="#25282D"/>
+<rect x="25" y="101" width="246" height="10" rx="0" fill="#25282D"/>
+<text x="42" y="96" font-size="19" font-weight="700" text-anchor="start" fill="#FFFFFF" >Published data</text>
+<text x="42" y="145" font-size="16" font-weight="700" text-anchor="start" fill="#25282D" >Actual Data</text>
+<text x="42" y="164" font-size="13" font-weight="500" text-anchor="start" fill="#505968" >Reported stop observations</text>
+<path d="M42 173h212" fill="none" stroke="#E2E5EA" stroke-width="1" />
+<text x="42" y="202" font-size="16" font-weight="700" text-anchor="start" fill="#25282D" >GTFS timetable</text>
+<text x="42" y="221" font-size="13" font-weight="500" text-anchor="start" fill="#505968" >Scheduled trips and stops</text>
+<path d="M42 230h212" fill="none" stroke="#E2E5EA" stroke-width="1" />
+<text x="42" y="259" font-size="16" font-weight="700" text-anchor="start" fill="#25282D" >Service Alerts</text>
+<text x="42" y="278" font-size="13" font-weight="500" text-anchor="start" fill="#505968" >Disruption snapshots</text>
+<rect x="307" y="67" width="246" height="249" rx="9" fill="#FFFFFF"/>
+<rect x="307" y="67" width="246" height="44" rx="8" fill="#626872"/>
+<rect x="307" y="101" width="246" height="10" rx="0" fill="#626872"/>
+<text x="324" y="96" font-size="19" font-weight="700" text-anchor="start" fill="#FFFFFF" >Local pipeline</text>
+<text x="324" y="145" font-size="16" font-weight="700" text-anchor="start" fill="#25282D" >Python</text>
+<text x="324" y="164" font-size="13" font-weight="500" text-anchor="start" fill="#505968" >Collect and load data</text>
+<path d="M324 173h212" fill="none" stroke="#E2E5EA" stroke-width="1" />
+<text x="324" y="202" font-size="16" font-weight="700" text-anchor="start" fill="#25282D" >DuckDB</text>
+<text x="324" y="221" font-size="13" font-weight="500" text-anchor="start" fill="#505968" >Store inputs and outputs</text>
+<path d="M324 230h212" fill="none" stroke="#E2E5EA" stroke-width="1" />
+<text x="324" y="259" font-size="16" font-weight="700" text-anchor="start" fill="#25282D" >dbt</text>
+<text x="324" y="278" font-size="13" font-weight="500" text-anchor="start" fill="#505968" >Join, model and test</text>
+<rect x="589" y="67" width="246" height="249" rx="9" fill="#FFFFFF"/>
+<rect x="589" y="67" width="246" height="44" rx="8" fill="#DC1025"/>
+<rect x="589" y="101" width="246" height="10" rx="0" fill="#DC1025"/>
+<text x="606" y="96" font-size="19" font-weight="700" text-anchor="start" fill="#FFFFFF" >Analytical marts</text>
+<path d="M278 88h20m-6-5 6 5-6 5" fill="none" stroke="#505968" stroke-width="1.6" />
+<path d="M560 88h20m-6-5 6 5-6 5" fill="none" stroke="#505968" stroke-width="1.6" />
+<rect x="607" y="135" width="6" height="6" rx="1" fill="#DC1025"/>
+<text x="623" y="143" font-size="15" font-weight="550" text-anchor="start" fill="#25282D" >Station daily</text>
+<rect x="607" y="159" width="6" height="6" rx="1" fill="#DC1025"/>
+<text x="623" y="167" font-size="15" font-weight="550" text-anchor="start" fill="#25282D" >Station hourly</text>
+<rect x="607" y="183" width="6" height="6" rx="1" fill="#DC1025"/>
+<text x="623" y="191" font-size="15" font-weight="550" text-anchor="start" fill="#25282D" >Route daily</text>
+<rect x="607" y="207" width="6" height="6" rx="1" fill="#DC1025"/>
+<text x="623" y="215" font-size="15" font-weight="550" text-anchor="start" fill="#25282D" >Journey performance</text>
+<rect x="607" y="231" width="6" height="6" rx="1" fill="#DC1025"/>
+<text x="623" y="239" font-size="15" font-weight="550" text-anchor="start" fill="#25282D" >Service reliability</text>
+<rect x="607" y="255" width="6" height="6" rx="1" fill="#DC1025"/>
+<text x="623" y="263" font-size="15" font-weight="550" text-anchor="start" fill="#25282D" >Service alert performance</text>
+<rect x="607" y="279" width="6" height="6" rx="1" fill="#DC1025"/>
+<text x="623" y="287" font-size="15" font-weight="550" text-anchor="start" fill="#25282D" >Daily data quality</text>
+<text x="25" y="342" font-size="13" font-weight="500" text-anchor="start" fill="#505968" >GTFS route-type references also feed dbt as a local seed.</text>
+</g></svg>

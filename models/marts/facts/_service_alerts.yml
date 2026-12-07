@@ -1,0 +1,31 @@
+version: 2
+models:
+- name: fct_service_alert
+  description: One explicit source period per retained alert version, including invalid periods. Durations are not additive
+    across overlapping periods or versions.
+  columns:
+  - name: alert_period_key
+    description: Unique key for a retained alert version and explicit active-period index.
+    data_tests:
+    - unique
+    - not_null
+  - name: alert_version_id
+    description: Version key in dim_service_alert.
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('dim_service_alert')
+          field: alert_version_id
+  - name: period_index
+    description: Source period index within the alert version.
+    data_tests:
+    - not_null
+  - name: duration_seconds
+    description: Null for open or invalid boundaries.
+  - name: is_valid_active_period
+    description: At least one endpoint is present and bounded periods have start strictly before end.
+    data_tests: &id001 []
+  - name: is_open_ended
+    description: True if the source period has no end timestamp.
+    data_tests: *id001

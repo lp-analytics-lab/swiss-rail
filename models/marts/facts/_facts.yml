@@ -1,0 +1,53 @@
+version: 2
+models:
+- name: fct_journey_stop_performance
+  description: One row per retained railway stop observation, including identical
+    duplicates. All intermediate measurements and provenance preserved. Nullable historical
+    dimension references. Rolling window table.
+  columns:
+  - name: observation_key
+    description: Content-derived observation version key including duplicate occurrence.
+      Not stable across source or analytical corrections.
+    data_tests:
+    - unique
+    - not_null
+  - name: observation_fingerprint
+    description: SHA256 of the complete intermediate row.
+    data_tests:
+    - not_null
+  - name: observation_occurrence
+    description: Ordinal preserving identical duplicate rows.
+    data_tests:
+    - not_null
+  - name: date_key
+    description: Operating calendar date reference.
+    data_tests:
+    - relationships:
+        arguments:
+          to: ref('dim_date')
+          field: date_key
+    - not_null
+  - name: station_key
+    description: Operating-date dimension version reference; null when no eligible
+      match.
+    data_tests:
+    - relationships:
+        arguments:
+          to: ref('dim_station')
+          field: station_key
+  - name: operator_key
+    description: Operating-date dimension version reference; null when no eligible
+      match.
+    data_tests:
+    - relationships:
+        arguments:
+          to: ref('dim_operator')
+          field: operator_key
+  - name: route_key
+    description: Operating-date dimension version reference; null when no eligible
+      match.
+    data_tests:
+    - relationships:
+        arguments:
+          to: ref('dim_route')
+          field: route_key

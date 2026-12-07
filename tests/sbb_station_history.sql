@@ -1,0 +1,2 @@
+with ordered as (select *, lead(valid_from) over(partition by station_business_id order by valid_from) as next_start, lead(attribute_hash) over(partition by station_business_id order by valid_from) as next_hash from {{ ref('dim_station') }})
+select * from ordered where valid_to is distinct from next_start or is_current is distinct from (valid_to is null) or last_seen_on < valid_from or (valid_to is not null and (valid_to <= valid_from or last_seen_on >= valid_to)) or attribute_hash = next_hash

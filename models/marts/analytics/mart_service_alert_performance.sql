@@ -1,0 +1,3 @@
+{{ config(materialized='table') }}
+with matched as (select b.alert_version_id,{{ sbb_analytics_components() }},count(distinct daily_journey_key) associated_journey_count from {{ ref('bridge_service_alert_observation') }} b join {{ ref('mart_service_reliability') }} f using(observation_key) group by 1)
+select a.alert_version_id,a.railway_status,a.first_seen_at,a.last_seen_at,a.withheld_trip_selector_count,a.unsupported_selector_count,coalesce(m.observation_count,0) matched_observation_count,m.* exclude(alert_version_id,observation_count) from {{ ref('dim_service_alert') }} a left join matched m using(alert_version_id)

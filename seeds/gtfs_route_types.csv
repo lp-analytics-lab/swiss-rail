@@ -1,0 +1,83 @@
+route_type,route_type_name,transport_category,is_railway,is_railway_related
+2,Rail,Railway,true,true
+100,General railway,Railway,true,true
+101,High-speed rail,Railway,true,true
+102,Long-distance rail,Railway,true,true
+103,Interregional rail,Railway,true,true
+104,Car transport by rail,Railway,true,true
+105,Sleeper rail,Railway,true,true
+106,Regional rail,Railway,true,true
+107,Tourist railway,Railway,true,true
+108,Rail shuttle,Railway,true,true
+109,Suburban railway,Railway,true,true
+110,Replacement rail,Railway,true,true
+111,Special rail,Railway,true,true
+112,Lorry transport by rail,Railway,true,true
+113,All railway services,Railway,true,true
+114,Cross-country rail,Railway,true,true
+115,Vehicle transport by rail,Railway,true,true
+116,Rack railway,Railway,true,true
+117,Additional rail,Railway,true,true
+200,General coach,Coach,false,false
+201,International coach,Coach,false,false
+202,National coach,Coach,false,false
+203,Shuttle coach,Coach,false,false
+204,Regional coach,Coach,false,false
+205,Special coach,Coach,false,false
+206,Sightseeing coach,Coach,false,false
+207,Tourist coach,Coach,false,false
+208,Commuter coach,Coach,false,false
+209,All coach services,Coach,false,false
+400,General urban railway,Urban Rail,false,false
+401,Metro,Urban Rail,false,false
+402,Underground,Urban Rail,false,false
+403,Urban railway,Urban Rail,false,false
+404,All urban railway services,Urban Rail,false,false
+405,Monorail,Urban Rail,false,false
+700,General bus,Bus,false,false
+701,Regional bus,Bus,false,false
+702,Express bus,Bus,false,false
+703,Stopping bus,Bus,false,false
+704,Local bus,Bus,false,false
+705,Night bus,Bus,false,false
+706,Post bus,Bus,false,false
+707,Special needs bus,Bus,false,false
+708,Mobility bus,Bus,false,false
+709,Accessible mobility bus,Bus,false,false
+710,Sightseeing bus,Bus,false,false
+711,Shuttle bus,Bus,false,false
+712,School bus,Bus,false,false
+713,School and public bus,Bus,false,false
+714,Rail replacement bus,Bus,false,true
+715,Demand-responsive bus,Bus,false,false
+716,All bus services,Bus,false,false
+800,Trolleybus,Trolleybus,false,false
+900,General tram,Tram,false,false
+901,City tram,Tram,false,false
+902,Local tram,Tram,false,false
+903,Regional tram,Tram,false,false
+904,Sightseeing tram,Tram,false,false
+905,Shuttle tram,Tram,false,false
+906,All tram services,Tram,false,false
+1000,Water transport,Water,false,false
+1100,Air transport,Air,false,false
+1200,Ferry,Water,false,false
+1300,General aerial lift,Aerial Lift,false,false
+1301,Telecabin,Aerial Lift,false,false
+1302,Cable car,Aerial Lift,false,false
+1303,Elevator,Aerial Lift,false,false
+1304,Chairlift,Aerial Lift,false,false
+1305,Drag lift,Aerial Lift,false,false
+1306,Small telecabin,Aerial Lift,false,false
+1307,All telecabin services,Aerial Lift,false,false
+1400,Funicular,Funicular,false,false
+1500,General taxi,Taxi,false,false
+1501,Communal taxi,Taxi,false,false
+1502,Water taxi,Taxi,false,false
+1503,Rail taxi,Taxi,false,false
+1504,Bike taxi,Taxi,false,false
+1505,Licensed taxi,Taxi,false,false
+1506,Private hire vehicle,Taxi,false,false
+1507,All taxi services,Taxi,false,false
+1700,Miscellaneous transport,Other,false,false
+1702,Horse-drawn carriage,Other,false,false
