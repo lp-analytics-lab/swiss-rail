@@ -34,18 +34,8 @@ def get_token():
     raise ValueError('GTFSSA_API_TOKEN is missing')
 
 
-def collect(binary=False):
-    request = Request(BINARY_URL if binary else URL, headers={
-        'Authorization': f'Bearer {get_token()}',
-        'User-Agent': 'SBB-Swiss-Rail-Analytics/1.0',
-        'Accept': 'application/octet-stream' if binary else 'application/json',
-        'Accept-Encoding': 'gzip',
-    })
-    with urlopen(request, timeout=120) as response:
-        payload = response.read()
-        if response.headers.get('Content-Encoding', '').lower() == 'gzip':
-            payload = gzip.decompress(payload)
-    collected = datetime.now(timezone.utc)
+def _check(payload, binary):
+    """Decode and validate one snapshot; returns (header, entities)."""
     if binary:
         from gtfs_sa_binary import to_json_feed
         feed = to_json_feed(payload)
@@ -64,6 +54,26 @@ def collect(binary=False):
         raise ValueError('Invalid service alert entities')
     if len({e['id'] for e in entities}) != len(entities):
         raise ValueError('Duplicate alert IDs in snapshot')
+    return header, entities
+
+
+def collect(binary=False):
+    request = Request(BINARY_URL if binary else URL, headers={
+        'Authorization': f'Bearer {get_token()}',
+        'User-Agent': 'SBB-Swiss-Rail-Analytics/1.0',
+        'Accept': 'application/octet-stream' if binary else 'application/json',
+        'Accept-Encoding': 'gzip',
+    })
+    with urlopen(request, timeout=120) as response:
+        payload = response.read()
+        if response.headers.get('Content-Encoding', '').lower() == 'gzip':
+            payload = gzip.decompress(payload)
+    collected = datetime.now(timezone.utc)
+    try:
+        header, entities = _check(payload, binary)
+    except Exception as error:
+        error.payload, error.collected = payload, collected  # the caller can keep what was rejected
+        raise
     folder = Path(os.environ.get('SBB_DATA_PATH', ROOT / 'data')) / 'raw' / 'service_alerts'
     folder.mkdir(parents=True, exist_ok=True)
     path = folder / f"service_alerts_{collected:%Y%m%dT%H%M%S%fZ}.{'pb' if binary else 'json'}.gz"

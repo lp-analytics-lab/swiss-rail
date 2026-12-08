@@ -470,6 +470,17 @@ class BinaryAlertTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 alerts.to_json_feed(payload)
 
+    def test_rejected_snapshot_carries_its_original_bytes(self):
+        changed = self.FEED + pb(9, "new")
+        with tempfile.TemporaryDirectory() as directory:
+            with patch.dict(os.environ, {"SBB_DATA_PATH": directory, "GTFSSA_API_TOKEN": "fixture"}), \
+                    patch.object(collector, "urlopen", return_value=Response(changed)):
+                with self.assertRaises(ValueError) as caught:
+                    collector.collect(binary=True)
+            self.assertEqual(caught.exception.payload, changed)
+            self.assertIsNotNone(caught.exception.collected.tzinfo)
+            self.assertEqual(list(Path(directory).rglob("service_alerts_*")), [])  # never saved as a usable snapshot
+
     def test_binary_collection_keeps_original_bytes_and_loads(self):
         with tempfile.TemporaryDirectory() as directory:
             with patch.dict(os.environ, {"SBB_DATA_PATH": directory, "GTFSSA_API_TOKEN": "fixture"}), \
