@@ -162,6 +162,7 @@ pip install -r requirements.txt
 cp .env.example .env                  # then put your two tokens in .env
 cp profiles.yml.example profiles.yml
 mkdir -p databases
+dbt debug --profiles-dir .            # creates the empty database the loaders expect
 
 python ingestion/ingest_actuals.py --days 2
 python ingestion/ingest_gtfs.py --days 2
