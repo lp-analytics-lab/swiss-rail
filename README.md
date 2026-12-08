@@ -189,7 +189,7 @@ A two-day run downloads and builds in a few minutes and uses about 1 GB of disk,
 - Dashboard map: [swisstopo](https://www.swisstopo.admin.ch/en/terms-of-use-free-geodata-and-geoservices) swissBOUNDARIES3D (© swisstopo), [Federal Office of Transport](https://opendata.swiss/terms-of-use/#terms_by) railway network and [Natural Earth](https://www.naturalearthdata.com/about/terms-of-use/) (public domain).
 - The [route-type seed](seeds/gtfs_route_types.csv) adapts labels from [Google's Extended GTFS Route Types](https://developers.google.com/transit/gtfs/reference/extended-route-types) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) and adds project-specific flags.
 - Banner artwork was generated with an AI image tool for this project.
-- The software licence is pending an owner decision.
+- The original code and documentation in this repository are released under the [MIT License](LICENSE). That licence does **not** cover third-party data, including data shown in the screenshots, or the route-type labels above; each stays under its own terms.
 
 Data providers give no warranty of accuracy or completeness and do not endorse this project.
 
