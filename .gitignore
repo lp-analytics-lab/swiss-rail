@@ -20,6 +20,7 @@ logs/
 # Generated
 target/
 dbt_packages/
+.user.yml
 __pycache__/
 *.py[cod]
 .pytest_cache/

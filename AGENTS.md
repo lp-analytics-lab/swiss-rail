@@ -1,6 +1,6 @@
 # Agent and contributor guide
 
-Data engineering for Swiss rail performance: Python ingestion, DuckDB, dbt. Setup and usage are in `README.md`; model and metric documentation is in the dbt YAML. This is a personal portfolio project, not an official SBB product.
+Data engineering for Swiss rail performance: Python ingestion, DuckDB, dbt. Setup is in `README.md` and `docs/reproduction.md`, definitions in `docs/methodology.md` and the dbt YAML. This is a personal portfolio project, not an official SBB product.
 
 ## Rules
 - Preserve observation grain and measurement provenance. Never silently discard unmatched rows.
