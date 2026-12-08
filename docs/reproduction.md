@@ -1,6 +1,6 @@
 # Reproduction guide
 
-Start with the commands in the [README](../README.md#run-it-yourself). This page covers what to expect and the options.
+Start with the commands in the [README](../README.md#getting-started). This page covers what to expect and the options.
 
 ## Prerequisites
 

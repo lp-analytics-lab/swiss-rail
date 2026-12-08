@@ -46,3 +46,9 @@ Below the floor, only the affected figure and its insight are withheld. Coverage
 ## Comparison with official figures
 
 [Official SBB punctuality](https://reporting.sbb.ch/en/punctuality) uses its own reporting population and cancellation rules. This project measures eligible stop observations and reports cancellations separately.
+
+## Limitations
+
+- A seven-day rolling window: no long-term trends or seasonality. The validation windows overlap, so longer-term coverage stability is unverified.
+- Alert collection is periodic, so an alert that appears and disappears between snapshots is not seen. An unmatched train is not proof of an undisrupted one.
+- Cancellation and service-change records can be incomplete.

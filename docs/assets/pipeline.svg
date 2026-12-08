@@ -1,61 +1,28 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 560" role="img" aria-labelledby="title desc"><title id="title">End-to-end architecture</title><desc id="desc">A Cloudflare Worker starts GitHub Actions. One workflow collects Service Alerts snapshots into R2. A daily workflow ingests Actual Data, the timetable and the snapshots with Python into DuckDB, builds and tests dbt models, exports and verifies JSON, builds the dashboard and publishes it to Cloudflare Pages.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 372" role="img" aria-labelledby="title desc"><title id="title">Data engineering architecture</title><desc id="desc">Open transport data is ingested with Python into DuckDB and transformed with dbt through staging, intermediate, dimensional and mart layers, with data quality checks. The Swiss Rail dashboard, a separate private application, consumes the outputs.</desc>
 <g font-family="system-ui, sans-serif">
-<rect width="860" height="560" rx="16" fill="#F4F5F7"/>
+<rect width="860" height="372" rx="16" fill="#F4F5F7"/>
 <rect x="23" y="23" width="5" height="27" rx="2" fill="#DC1025"/>
-<text x="41" y="45" font-size="25" font-weight="720" fill="#25282D">From open data to a public dashboard</text>
-
-<!-- sources -->
-<rect x="25" y="76" width="200" height="262" rx="9" fill="#FFFFFF"/>
-<path d="M25 85a9 9 0 0 1 9-9h182a9 9 0 0 1 9 9v31H25z" fill="#25282D"/>
-<text x="40" y="102" font-size="16" font-weight="700" fill="#FFFFFF">Open data</text>
-<g font-size="15" font-weight="700" fill="#25282D">
-<text x="40" y="146">Actual Data v2</text><text x="40" y="210">GTFS timetable</text><text x="40" y="274">GTFS Service Alerts</text>
-</g>
-<g font-size="12.5" fill="#505968">
-<text x="40" y="165">Daily stop observations</text><text x="40" y="229">Trips, stops, calendars</text><text x="40" y="293">Binary feed, snapshots</text><text x="40" y="320">opentransportdata.swiss</text>
-</g>
-
-<!-- compute -->
-<rect x="265" y="76" width="330" height="372" rx="9" fill="#FFFFFF"/>
-<path d="M265 85a9 9 0 0 1 9-9h312a9 9 0 0 1 9 9v31H265z" fill="#DC1025"/>
-<text x="280" y="102" font-size="16" font-weight="700" fill="#FFFFFF">GitHub Actions · daily refresh</text>
-<g font-size="15" font-weight="700" fill="#25282D">
-<text x="312" y="146">Ingest with Python</text><text x="312" y="196">Store in DuckDB</text><text x="312" y="246">Model and test with dbt</text><text x="312" y="296">Export and verify JSON</text><text x="312" y="346">Write deterministic insights</text><text x="312" y="396">Build, check, publish</text>
-</g>
-<g font-size="12.5" fill="#505968">
-<text x="312" y="163">Validated, replayable loads</text><text x="312" y="213">One file, one writer</text><text x="312" y="263">Dimensions, facts, marts</text><text x="312" y="313">Reconciled with the marts</text><text x="312" y="363">Optional AI wording is off</text><text x="312" y="413">Preview checks before production</text>
-</g>
-<g fill="#DC1025"><circle cx="290" cy="146" r="10"/><circle cx="290" cy="196" r="10"/><circle cx="290" cy="246" r="10"/><circle cx="290" cy="296" r="10"/><circle cx="290" cy="346" r="10"/><circle cx="290" cy="396" r="10"/></g>
-<g font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle"><text x="290" y="150">1</text><text x="290" y="200">2</text><text x="290" y="250">3</text><text x="290" y="300">4</text><text x="290" y="350">5</text><text x="290" y="400">6</text></g>
-
-<!-- delivery -->
-<rect x="635" y="76" width="200" height="112" rx="9" fill="#FFFFFF"/>
-<path d="M635 85a9 9 0 0 1 9-9h182a9 9 0 0 1 9 9v31H635z" fill="#626872"/>
-<text x="650" y="102" font-size="16" font-weight="700" fill="#FFFFFF">Cloudflare Pages</text>
-<text x="650" y="146" font-size="15" font-weight="700" fill="#25282D">Static dashboard</text>
-<text x="650" y="165" font-size="12.5" fill="#505968">React, no backend</text>
-<rect x="635" y="336" width="200" height="112" rx="9" fill="#FFFFFF"/>
-<path d="M635 345a9 9 0 0 1 9-9h182a9 9 0 0 1 9 9v31H635z" fill="#626872"/>
-<text x="650" y="362" font-size="16" font-weight="700" fill="#FFFFFF">Cloudflare R2</text>
-<text x="650" y="406" font-size="15" font-weight="700" fill="#25282D">Private storage</text>
-<text x="650" y="425" font-size="12.5" fill="#505968">State and alert snapshots</text>
-
-<!-- collection and scheduling -->
-<rect x="25" y="376" width="200" height="72" rx="9" fill="#FFFFFF"/>
-<text x="40" y="405" font-size="15" font-weight="700" fill="#25282D">Alert collection</text>
-<text x="40" y="425" font-size="12.5" fill="#505968">Actions, 10 times a day</text>
-<rect x="265" y="478" width="330" height="54" rx="9" fill="#25282D"/>
-<text x="430" y="501" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="middle">Cloudflare Worker (cron)</text>
-<text x="430" y="520" font-size="12.5" fill="#D5D8DE" text-anchor="middle">Starts only the runs that are due</text>
-
-<g fill="none" stroke="#505968" stroke-width="1.6">
-<path d="M231 196h28m-7-5 7 5-7 5"/>
-<path d="M125 340v30m-5-7 5 7 5-7"/>
-<path d="M601 132h28m-7-5 7 5-7 5"/>
-<path d="M601 392h28m-7-5 7 5-7 5M608 387l-7 5 7 5"/>
-<path d="M430 476v-22m-5 7 5-7 5 7"/>
-<path d="M265 505H165v-51m-5 7 5-7 5 7"/>
-</g>
-<path d="M60 448v99h683v-93m-5 7 5-7 5 7" fill="none" stroke="#DC1025" stroke-width="1.6"/>
-<text x="755" y="520" font-size="12.5" fill="#505968">alert snapshots</text>
+<text x="41" y="45" font-size="25" font-weight="720" text-anchor="start" fill="#25282D">From open data to analytical outputs</text>
+<rect x="22" y="68" width="172" height="234" rx="8" fill="#FFFFFF"/><rect x="22" y="68" width="172" height="35" rx="8" fill="#25282D"/><rect x="22" y="95" width="172" height="8" fill="#25282D"/><text x="34" y="91" font-size="14.5" font-weight="720" text-anchor="start" fill="#FFFFFF">Open data</text>
+<text x="34" y="128" font-size="13.5" font-weight="700" text-anchor="start" fill="#25282D">Actual Data v2</text><text x="34" y="145" font-size="11.5" font-weight="500" text-anchor="start" fill="#505968">Reported stop times</text>
+<text x="34" y="175" font-size="13.5" font-weight="700" text-anchor="start" fill="#25282D">GTFS timetable</text><text x="34" y="192" font-size="11.5" font-weight="500" text-anchor="start" fill="#505968">Trips, stops, calendars</text>
+<text x="34" y="222" font-size="13.5" font-weight="700" text-anchor="start" fill="#25282D">GTFS Service Alerts</text><text x="34" y="239" font-size="11.5" font-weight="500" text-anchor="start" fill="#505968">Reported disruptions</text>
+<text x="34" y="286" font-size="11.5" font-weight="500" text-anchor="start" fill="#505968">opentransportdata.swiss</text>
+<path d="M197 175H217M211 170L217 175L211 180" fill="none" stroke="#505968" stroke-width="1.5"/>
+<rect x="220" y="68" width="138" height="234" rx="8" fill="#FFFFFF"/><rect x="220" y="68" width="138" height="35" rx="8" fill="#6B7280"/><rect x="220" y="95" width="138" height="8" fill="#6B7280"/><text x="232" y="91" font-size="14.5" font-weight="720" text-anchor="start" fill="#FFFFFF">Python</text>
+<text x="232" y="175" font-size="13.5" font-weight="700" text-anchor="start" fill="#25282D">Ingestion</text><text x="232" y="192" font-size="11.5" font-weight="500" text-anchor="start" fill="#505968">Validated loads</text>
+<path d="M361 175H381M375 170L381 175L375 180" fill="none" stroke="#505968" stroke-width="1.5"/>
+<rect x="384" y="68" width="262" height="234" rx="8" fill="#FFFFFF"/><rect x="384" y="68" width="262" height="35" rx="8" fill="#DC1025"/><rect x="384" y="95" width="262" height="8" fill="#DC1025"/><text x="396" y="91" font-size="14.5" font-weight="720" text-anchor="start" fill="#FFFFFF">DuckDB · dbt</text>
+<rect x="396" y="111" width="238" height="39" rx="6" fill="#F4F5F7"/><text x="408" y="128" font-size="13" font-weight="700" text-anchor="start" fill="#25282D">Staging</text><text x="408" y="143" font-size="11" font-weight="500" text-anchor="start" fill="#505968">Typed source data</text>
+<rect x="396" y="158" width="238" height="39" rx="6" fill="#F4F5F7"/><text x="408" y="175" font-size="13" font-weight="700" text-anchor="start" fill="#25282D">Intermediate</text><text x="408" y="190" font-size="11" font-weight="500" text-anchor="start" fill="#505968">Matching and enrichment</text>
+<rect x="396" y="205" width="238" height="39" rx="6" fill="#F4F5F7"/><text x="408" y="222" font-size="13" font-weight="700" text-anchor="start" fill="#25282D">Dimensional model</text><text x="408" y="237" font-size="11" font-weight="500" text-anchor="start" fill="#505968">Dimensions · facts · bridge</text>
+<rect x="396" y="252" width="238" height="39" rx="6" fill="#F4F5F7"/><text x="408" y="269" font-size="13" font-weight="700" text-anchor="start" fill="#25282D">Analytical marts</text><text x="408" y="284" font-size="11" font-weight="500" text-anchor="start" fill="#505968">Reporting outputs</text>
+<path d="M649 175H683M677 170L683 175L677 180" fill="none" stroke="#505968" stroke-width="1.5"/>
+<rect x="686" y="119" width="152" height="112" rx="8" fill="none" stroke="#505968" stroke-width="1.4" stroke-dasharray="5 4"/>
+<text x="762" y="152" font-size="14.5" font-weight="720" text-anchor="middle" fill="#25282D">Swiss Rail</text>
+<text x="762" y="171" font-size="14.5" font-weight="720" text-anchor="middle" fill="#25282D">dashboard</text>
+<text x="762" y="198" font-size="11.5" font-weight="500" text-anchor="middle" fill="#505968">Separate private</text>
+<text x="762" y="214" font-size="11.5" font-weight="500" text-anchor="middle" fill="#505968">application</text>
+<rect x="220" y="316" width="426" height="38" rx="8" fill="#25282D"/>
+<text x="433" y="340" font-size="13" font-weight="650" text-anchor="middle" fill="#FFFFFF">Data quality: dbt tests · offline fixtures · coverage rules</text>
 </g></svg>
