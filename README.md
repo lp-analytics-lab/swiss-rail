@@ -34,7 +34,9 @@ Swiss Rail Analytics turns Swiss public transport open data into a daily-refresh
 - Which train observations overlap with a reported disruption?
 - How complete is the data behind each figure?
 
-One week is roughly 1.26 million railway stop observations. This is a personal portfolio project by Lorelie Pratte. It is not an official SBB product.
+One week is roughly 1.26 million railway stop observations. Analysis and development by Lorelie Pratte.
+
+> Swiss Rail is an independent data engineering and analytics portfolio project. It is not affiliated with, sponsored by, or endorsed by SBB or any public transport operator. Its figures are its own analysis, not official railway performance reporting.
 
 **About this repository.** It holds the data engineering: ingestion, the DuckDB warehouse, dbt models, business rules and tests. The dashboard and production orchestration live in a separate private repository. Everything described under [Run it yourself](#run-it-yourself) works from this repository alone.
 
@@ -189,8 +191,8 @@ A two-day run downloads and builds in a few minutes and uses about 1 GB of disk,
 - Transport data: **Source: [opentransportdata.swiss](https://opentransportdata.swiss/)** (Open Data Platform Mobility Switzerland), under its [terms of use](https://opentransportdata.swiss/en/terms-of-use/). The analyses here are processed results published by the author, not by the data provider.
 - Dashboard map: [swisstopo](https://www.swisstopo.admin.ch/en/terms-of-use-free-geodata-and-geoservices) swissBOUNDARIES3D (© swisstopo), [Federal Office of Transport](https://opendata.swiss/terms-of-use/#terms_by) railway network and [Natural Earth](https://www.naturalearthdata.com/about/terms-of-use/) (public domain).
 - The [route-type seed](seeds/gtfs_route_types.csv) adapts labels from [Google's Extended GTFS Route Types](https://developers.google.com/transit/gtfs/reference/extended-route-types) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) and adds project-specific flags.
-- Banner artwork was generated with an AI image tool for this project.
-- The original code and documentation in this repository are released under the [MIT License](LICENSE). That licence does **not** cover third-party data, including data shown in the screenshots, or the route-type labels above; each stays under its own terms.
+- Banner artwork was generated with an AI image tool for this project and then edited.
+- The original code and documentation in this repository are released under the [MIT License](LICENSE). That licence does **not** cover third-party data (including data shown in the screenshots), the route-type labels above, or any third-party name, trademark or other material; each stays under its owner's terms. The dashboard repository is private and not covered.
 
 Data providers give no warranty of accuracy or completeness and do not endorse this project.
 
