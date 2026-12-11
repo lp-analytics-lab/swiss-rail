@@ -147,7 +147,7 @@ class IngestionFixtures(unittest.TestCase):
             self.assertFalse(expired.exists())
             self.assertTrue(destination.exists())
 
-    def archive(self, resource, malformed=False, stop_sequences=("1",)):
+    def archive(self, resource, malformed=False, stop_sequences=("1",), feed_bounds=None):
         rows = {
             "routes.txt": [("route", "agency", "IR", "", "", "103")],
             "trips.txt": [
@@ -162,15 +162,55 @@ class IngestionFixtures(unittest.TestCase):
             "calendar_dates.txt": [],
             "stop_times.txt": [("trip", "stop", sequence) for sequence in stop_sequences],
         }
+        first, last = feed_bounds or (resource["annual_start"], resource["annual_end"])
         with zipfile.ZipFile(self.path / resource["filename"], "w") as archive:
-            archive.writestr("feed_info.txt", "feed_start_date,feed_end_date\n"
-                             + resource["annual_start"].replace("-", "") + ","
-                             + resource["annual_end"].replace("-", "") + "\n")
+            archive.writestr("feed_info.txt", csv_bytes(
+                ("feed_start_date", "feed_end_date"),
+                [(first.replace("-", ""), last.replace("-", ""))],
+                ",",
+            ))
             for name, data in rows.items():
                 header = gtfs.EXPECTED_COLUMNS[name]
                 if malformed and name == "stop_times.txt":
                     header = ("trip_id", "stop_id", "wrong_sequence")
                 archive.writestr(name, csv_bytes(header, data, ","))
+
+    def test_gtfs_archive_extension_and_invalid_edition_bounds(self):
+        resource = {
+            "annual_start": "2025-12-14",
+            "annual_end": "2026-12-12",
+            "filename": "GTFS_FP2026_20261210.zip",
+            "url": "https://example.invalid/GTFS_FP2026_20261210.zip",
+        }
+        path = self.path / resource["filename"]
+        for first, last, valid in (
+            ("2025-12-14", "2026-12-12", True),
+            ("2025-12-14", "2026-12-17", True),
+            ("2025-12-14", "2026-12-11", False),
+            ("2025-12-13", "2026-12-17", False),
+            ("2026-12-13", "2027-12-11", False),
+            ("2025-12-14", "2025-12-13", False),
+        ):
+            with self.subTest(first=first, last=last):
+                self.archive(resource, feed_bounds=(first, last))
+                payload = path.read_bytes()
+                path.unlink()
+                metadata = dict(resource, size=len(payload))
+                with patch.object(gtfs, "RAW_DATA_PATH", self.path), patch.object(
+                    gtfs.requests, "get", return_value=Response(payload)
+                ):
+                    if valid:
+                        self.assertEqual(gtfs.download_gtfs_archive(metadata), path)
+                        self.assertIn("sha256", metadata)
+                        gtfs.verify_archive_metadata([metadata])
+                        self.assertEqual(metadata["annual_end"], "2026-12-12")
+                        path.unlink()
+                    else:
+                        with self.assertRaisesRegex(ValueError, "feed validity disagrees"):
+                            gtfs.download_gtfs_archive(metadata)
+                        self.assertFalse(path.exists())
+                        self.assertNotIn("sha256", metadata)
+                    self.assertEqual(list(self.path.glob("*.part")), [])
 
     def test_gtfs_metadata_edition_retention_and_rollback(self):
         old, baseline, current, today = [

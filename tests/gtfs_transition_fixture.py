@@ -31,11 +31,12 @@ def main():
         sjyid = "ch:1:sjyid:100001:fixture"
         zurich = ZoneInfo("Europe/Zurich")
 
-        def archive(year, first, last, label):
+        def archive(year, first, last, label, extended_end=None):
             resource = dict(dataset_id=f"timetable-{year}-gtfs2020", resource_id=f"fixture-{year}",
                             annual_start=first, annual_end=last, snapshot_date="2026-12-05",
                             filename=f"GTFS_FP{year}_20261205.zip")
-            start, end = first.replace("-", ""), last.replace("-", "")
+            start = first.replace("-", "")
+            end = (extended_end or last).replace("-", "")
             rows = {
                 "routes.txt": [("line", "rail", "IR", label, "", "103")],
                 "trips.txt": [("line", "daily", "trip", label, "", "0", "", sjyid, "")],
@@ -53,7 +54,8 @@ def main():
                     output.writestr(filename, csv_bytes(gtfs.EXPECTED_COLUMNS[filename], values, ","))
             return resource
 
-        old = archive(2026, "2025-12-14", "2026-12-12", "Old")
+        # Both archives have an active trip with the same Swiss journey ID after the cutover.
+        old = archive(2026, "2025-12-14", "2026-12-12", "Old", extended_end="2026-12-17")
         new = archive(2027, "2026-12-13", "2027-12-11", "New")
 
         def run_window(first, last):
@@ -128,6 +130,16 @@ def main():
                 """).fetchone() == (0, 7)
                 assert all(label == ("Old" if day.day < 13 else "New") for day, label, _, _ in observed)
                 assert connection.execute("select count(*) from mart_journey_performance where is_timetable_exact_complete").fetchone() == (7,)
+                expected_editions = []
+                if first < date(2026, 12, 13):
+                    expected_editions.append(("fixture-2026", date(2026, 12, 12)))
+                if last >= date(2026, 12, 13):
+                    expected_editions.append(("fixture-2027", date(2027, 12, 11)))
+                editions = connection.execute("""
+                    select source_resource_id, annual_end
+                    from raw_gtfs_snapshots order by source_resource_id
+                """).fetchall()
+                assert editions == expected_editions, editions
                 assigned = connection.execute("""
                     select operating_date, source_resource_id
                     from int_gtfs_journey order by operating_date

@@ -449,7 +449,7 @@ def select_required_snapshots(
 
 
 def verify_archive(path: Path, resource: dict[str, Any]) -> None:
-    """Check annual feed bounds and pin content for this resource."""
+    """Check that the archive covers its annual edition and pin its content."""
     with path.open("rb") as handle:
         checksum = hashlib.file_digest(handle, "sha256").hexdigest()
     if resource.get("sha256", checksum) != checksum:
@@ -466,8 +466,14 @@ def verify_archive(path: Path, resource: dict[str, Any]) -> None:
         datetime.strptime(records[0][field], "%Y%m%d").date().isoformat()
         for field in ("feed_start_date", "feed_end_date")
     )
-    if (first, last) != (resource["annual_start"], resource["annual_end"]):
-        raise ValueError(f"GTFS feed validity disagrees with catalogue: {path.name}")
+    # SKI can extend an outgoing export across the changeover. The catalogue
+    # period still governs which edition is eligible for each operating date.
+    annual_start, annual_end = resource["annual_start"], resource["annual_end"]
+    if first != annual_start or last < annual_end:
+        raise ValueError(
+            f"GTFS feed validity disagrees with catalogue: {path.name} "
+            f"(feed {first} to {last}; edition {annual_start} to {annual_end})"
+        )
     resource["sha256"] = checksum
 
 
